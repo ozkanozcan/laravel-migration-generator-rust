@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
+[Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
+
+## [0.1.0] - 2026-12-03
+
+### Added
+
+- `migrate:generate`, the Laravel Rust counterpart of `kitloong/laravel-migrations-generator`, with the options
+  `[TABLES]`, `--connection`, `--tables`, `--ignore`, `--path`, `--template-path`, `--date`, `--table-filename`,
+  `--view-filename`, `--proc-filename`, `--fk-filename`, `--log-with-batch`, `--default-index-names`,
+  `--default-fk-names`, `--use-db-collation`, `--skip-log`, `--skip-views`, `--skip-proc`, `--skip-foreign-keys`,
+  `--squash` and `--with-has-table`, and the interactive questions about recording the migrations.
+- Introspection of SQLite, MySQL, MariaDB and PostgreSQL: columns with types, lengths, precision, nullability,
+  defaults, unsigned, auto increment, comments, collations and generated expressions; primary keys, unique, plain,
+  full-text and spatial indexes, composite indexes and index methods; foreign keys with their actions; views; and
+  MySQL and PostgreSQL stored procedures.
+- A generator that writes migrations in the framework's format with the schema builder, merging `timestamps()`,
+  `soft_deletes()`, `remember_token()` and `id()`, chaining single-column indexes, and adding columns of types
+  without a schema builder method with raw SQL. It reports what it couldn't carry over.
+- The `migration_generator` config section, `MigrationGeneratorServiceProvider`, `ConnectionDatabase` and the
+  `generate` and `introspect_connection` functions.
+- A framework-independent core (`--no-default-features`) with the `Database` trait, the schema model, the generator
+  and `write_files`.
+- Backend features `sqlite` (default), `postgres` and `mysql`.
