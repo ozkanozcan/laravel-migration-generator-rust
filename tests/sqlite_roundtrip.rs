@@ -153,11 +153,12 @@ async fn it_squashes_everything_into_one_guarded_migration() {
     );
 }
 
+laravel::db::migrations!(fn snapshot_migrations = "tests/snapshots/sqlite");
+laravel::db::migrations!(fn squashed_migrations = "tests/snapshots/sqlite_squashed");
+
 #[laravel::test]
 async fn the_generated_migrations_recreate_the_same_schema() {
-    let app = configure()
-        .with_migrations(laravel::db::migrations!("tests/snapshots/sqlite"))
-        .create();
+    let app = configure().with_migrations(snapshot_migrations()).create();
     app.command("migrate").await.assert_successful();
 
     assert_snapshot(&generate(&app, "roundtrip", &[]).await, SNAPSHOT, false);
@@ -165,9 +166,7 @@ async fn the_generated_migrations_recreate_the_same_schema() {
 
 #[laravel::test]
 async fn the_squashed_migration_recreates_the_same_schema() {
-    let app = configure()
-        .with_migrations(laravel::db::migrations!("tests/snapshots/sqlite_squashed"))
-        .create();
+    let app = configure().with_migrations(squashed_migrations()).create();
     app.command("migrate").await.assert_successful();
 
     assert_snapshot(&generate(&app, "squashed-roundtrip", &[]).await, SNAPSHOT, false);

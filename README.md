@@ -11,7 +11,7 @@ This is the Laravel Rust counterpart of
 and keeps its command, its option names and its filename patterns. The Rust code is written from scratch; see
 [NOTICE](NOTICE) for the original's license.
 
-> **Beta notice.** Laravel Rust (`laravel-rust` 0.1.x) is in beta and its API may change before 1.0. All framework
+> **Beta notice.** Laravel Rust (`laravel-rust` 0.2.x) is in beta and its API may change before 1.0. All framework
 > code in this crate lives in the `integration` module behind the `laravel` feature, so a framework change only
 > touches that layer. Introspection parsing and code generation do not depend on the framework.
 

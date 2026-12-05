@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
 
+## [0.2.0] - 2026-12-05
+
+### Changed
+
+- **Breaking:** the `laravel` feature now requires Laravel Rust 0.2 (`laravel-rust = "0.2"`). Laravel Rust
+  0.2 changed how embedded migrations are declared, so this release no longer builds against 0.1. Applications
+  on Laravel Rust 0.1 stay on the previous release. The framework-independent core is unchanged.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added
