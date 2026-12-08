@@ -189,7 +189,7 @@ async fn it_uses_a_custom_template() {
     let template = output.join("template.stub");
     std::fs::write(
         &template,
-        "// Generated from the legacy database.\n{{ use }}\n\npub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {\n{{ up }}\n}\n",
+        "// Generated from the legacy database.\n{{ use }}\n\npub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {\n{{ up }}\n}\n",
     )
     .unwrap();
     app.command_args([
@@ -206,7 +206,7 @@ async fn it_uses_a_custom_template() {
     let migration = files(&output).into_iter().find(|name| name.ends_with(".rs")).unwrap();
     let contents = std::fs::read_to_string(output.join(migration)).unwrap();
     assert!(
-        contents.starts_with("// Generated from the legacy database.\nuse laravel::db::AnyTransaction;"),
+        contents.starts_with("// Generated from the legacy database.\nuse laravel::db::Transaction;"),
         "{contents}"
     );
     std::fs::remove_dir_all(&output).unwrap();

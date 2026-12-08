@@ -695,7 +695,7 @@ impl Code {
     }
 
     fn imports(&self) -> String {
-        let mut lines = vec!["use laravel::db::AnyTransaction;"];
+        let mut lines = vec!["use laravel::db::Transaction;"];
         if self.raw {
             lines.insert(0, "use laravel::db;");
         }
@@ -703,7 +703,7 @@ impl Code {
             lines.push("use laravel::db::schema::ReferentialAction;");
         }
         if self.assert_sql_safe {
-            lines.push("use laravel::db::sqlx::AssertSqlSafe;");
+            lines.push("use laravel::db::AssertSqlSafe;");
         }
         lines.join("\n")
     }

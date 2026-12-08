@@ -191,8 +191,5 @@ fn it_writes_defaults_as_rust_literals() {
         migration.contains("table.json(\"data\").default(db::raw!(AssertSqlSafe(\"json_object('a', '{}')\")));"),
         "{migration}"
     );
-    assert!(
-        migration.contains("use laravel::db::sqlx::AssertSqlSafe;"),
-        "{migration}"
-    );
+    assert!(migration.contains("use laravel::db::AssertSqlSafe;"), "{migration}");
 }

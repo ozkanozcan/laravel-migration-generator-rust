@@ -20,7 +20,7 @@ pub const DATETIME_FORMAT: &str = "%Y_%m_%d_%H%M%S";
 /// `migrate`, which receives the transaction as `tx`.
 pub const DEFAULT_TEMPLATE: &str = "{{ use }}
 
-pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
+pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
 {{ up }}
 }
 ";

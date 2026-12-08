@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
 
+## [0.3.0] - 2026-12-09
+
+### Changed
+
+- Requires Laravel Rust 0.3 (`laravel-rust = "0.3"`), which replaced sqlx with its own database drivers. The
+  integration uses the renamed `laravel::db` types (`Transaction`, `Connection`, `Row`). Applications on Laravel
+  Rust 0.2 or older stay on the previous release of this package.
+- Generated migrations use the 0.3 names (`laravel::db::Transaction`, `laravel::db::AssertSqlSafe`), so they compile in a
+  Laravel Rust 0.3 application.
+
 ## [0.2.0] - 2026-12-05
 
 ### Changed

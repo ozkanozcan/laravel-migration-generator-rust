@@ -1,7 +1,7 @@
 use std::future::Future;
 
-use ::laravel::db::sqlx::AssertSqlSafe;
-use ::laravel::db::{AnyConnection, Driver as LaravelDriver};
+use ::laravel::db::AssertSqlSafe;
+use ::laravel::db::{Connection, Driver as LaravelDriver};
 
 use crate::error::{Error, Result};
 use crate::generator::{Generation, Generator};
@@ -17,19 +17,19 @@ use crate::options::GeneratorOptions;
 /// ```
 #[derive(Clone, Debug)]
 pub struct ConnectionDatabase {
-    connection: AnyConnection,
+    connection: Connection,
 }
 
 impl ConnectionDatabase {
     /// Introspect `connection`.
     #[must_use]
-    pub const fn new(connection: AnyConnection) -> Self {
+    pub const fn new(connection: Connection) -> Self {
         Self { connection }
     }
 
     /// The connection.
     #[must_use]
-    pub const fn connection(&self) -> &AnyConnection {
+    pub const fn connection(&self) -> &Connection {
         &self.connection
     }
 }
@@ -73,7 +73,7 @@ impl Database for ConnectionDatabase {
 /// # Errors
 ///
 /// Returns the first query error.
-pub async fn introspect_connection(connection: &AnyConnection, options: &IntrospectOptions) -> Result<Schema> {
+pub async fn introspect_connection(connection: &Connection, options: &IntrospectOptions) -> Result<Schema> {
     introspect::introspect(&mut ConnectionDatabase::new(connection.clone()), options).await
 }
 
@@ -83,7 +83,7 @@ pub async fn introspect_connection(connection: &AnyConnection, options: &Introsp
 ///
 /// Returns the first query error, or an error when the options are invalid.
 pub async fn generate(
-    connection: &AnyConnection,
+    connection: &Connection,
     introspect: &IntrospectOptions,
     options: GeneratorOptions,
 ) -> Result<Generation> {

@@ -2,7 +2,7 @@ use std::path::PathBuf;
 
 use ::laravel::config::Section;
 use ::laravel::console::{Console, command};
-use ::laravel::db::{self, AnyConnection};
+use ::laravel::db::{self, Connection};
 
 use crate::generator::{Generator, MigrationFile};
 use crate::integration::config::MigrationGeneratorConfig;
@@ -178,7 +178,7 @@ pub async fn migrate_generate(
 /// questions when the command runs interactively.
 async fn log_batch(
     console: &mut Console,
-    connection: &AnyConnection,
+    connection: &Connection,
     log_with_batch: Option<i64>,
     skip_log: bool,
 ) -> laravel::Result<Option<i64>> {
@@ -208,7 +208,7 @@ async fn log_batch(
     Ok(Some(answer.trim().parse().unwrap_or(0)))
 }
 
-async fn next_batch(connection: &AnyConnection) -> laravel::Result<i64> {
+async fn next_batch(connection: &Connection) -> laravel::Result<i64> {
     if !connection.schema().has_table("migrations").await? {
         return Ok(1);
     }
@@ -224,7 +224,7 @@ async fn next_batch(connection: &AnyConnection) -> laravel::Result<i64> {
 }
 
 /// Record the migrations as run, creating the `migrations` table as `migrate` does.
-async fn record(connection: &AnyConnection, files: &[MigrationFile], batch: i64) -> laravel::Result<()> {
+async fn record(connection: &Connection, files: &[MigrationFile], batch: i64) -> laravel::Result<()> {
     if !connection.schema().has_table("migrations").await? {
         connection
             .schema()

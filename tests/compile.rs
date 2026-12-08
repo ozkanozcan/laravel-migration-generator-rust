@@ -9,5 +9,8 @@ laravel::db::migrations!(fn postgres_migrations = "tests/snapshots/postgres");
 fn the_mysql_and_postgres_snapshots_compile_as_migrations() {
     let mut migrations = mysql_migrations();
     migrations.add(postgres_migrations());
-    assert_eq!(migrations.by_name().len(), 10);
+    // `Migrations` exposes no public accessor for its entries in laravel-rust 0.3, so the debug output is the
+    // way to count the registered migrations.
+    assert_eq!(format!("{migrations:?}").matches("name: \"").count(), 10);
+    assert!(migrations.validate().is_ok());
 }

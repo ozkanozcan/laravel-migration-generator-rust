@@ -11,7 +11,7 @@ This is the Laravel Rust counterpart of
 and keeps its command, its option names and its filename patterns. The Rust code is written from scratch; see
 [NOTICE](NOTICE) for the original's license.
 
-> **Beta notice.** Laravel Rust (`laravel-rust` 0.2.x) is in beta and its API may change before 1.0. All framework
+> **Beta notice.** Laravel Rust (`laravel-rust` 0.3.x) is in beta and its API may change before 1.0. All framework
 > code in this crate lives in the `integration` module behind the `laravel` feature, so a framework change only
 > touches that layer. Introspection parsing and code generation do not depend on the framework.
 
@@ -69,9 +69,9 @@ it writes `database/migrations/2026_12_02_101500_create_comments_table.rs`. MySQ
 after its column, so the migration keeps that name; `--default-index-names` would chain `.unique()` instead:
 
 ```rust
-use laravel::db::AnyTransaction;
+use laravel::db::Transaction;
 
-pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
+pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
     tx.schema()
         .create("comments", |table| {
             table.id();
@@ -90,9 +90,9 @@ pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
 `2026_12_02_101503_add_foreign_keys_to_comments_table.rs`:
 
 ```rust
-use laravel::db::AnyTransaction;
+use laravel::db::Transaction;
 
-pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
+pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
     tx.schema()
         .alter("comments", |table| {
             table.foreign("user_id").references("users", "id");
@@ -151,7 +151,7 @@ the `migrate` function's parameter named `tx`:
 ```rust
 {{ use }}
 
-pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
+pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
 {{ up }}
 }
 ```
